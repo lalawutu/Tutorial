@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cnndtbivslhev"
+
+[deps]
+
+files=["res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.排灣語句.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.排灣語句音檔網址.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.中文語意.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.備註.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.來源.translation"]
+
+source_file="res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.csv"
+dest_files=["res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.排灣語句.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.排灣語句音檔網址.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.中文語意.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.備註.translation", "res://data/南排5階2課賽跑教學課文與詞彙整理表 - Table 1.來源.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

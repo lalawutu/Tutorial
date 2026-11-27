@@ -1,0 +1,366 @@
+[gd_scene load_steps=6 format=3 uid="uid://e6adminlobby01"]
+
+[ext_resource type="Script" path="res://scenes/multiplayer/admin_lobby.gd" id="1_adminlobby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.08, 0.1, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.14, 0.2, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_overlay"]
+bg_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_card"]
+bg_color = Color(0.14, 0.16, 0.24, 0.98)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[node name="AdminLobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_adminlobby")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="VBox/TopBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "👑 多人競賽主機控制台 (支援手機相機掃碼 ＆ 電腦自動連線)"
+
+[node name="Spacer" type="Control" parent="VBox/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnChangePwd" type="Button" parent="VBox/TopBar"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "⚙ 更改密碼"
+
+[node name="BtnBack" type="Button" parent="VBox/TopBar"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "返回主選單"
+
+[node name="MainHBox" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LeftPanel" type="Panel" parent="VBox/MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/MainHBox/LeftPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="RoomSectionTitle" type="Label" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "賽事設定與控制"
+
+[node name="StatusLabel" type="Label" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 0.95, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "狀態: 尚未開房"
+
+[node name="BtnHost" type="Button" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "開啟房間 (Host)"
+
+[node name="HSeparator" type="HSeparator" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+
+[node name="LessonLabel" type="Label" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "比賽課次:"
+
+[node name="LessonOptions" type="OptionButton" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+focus_mode = 0
+
+[node name="TypeLabel" type="Label" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "比賽題型:"
+
+[node name="TypeOptions" type="OptionButton" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+focus_mode = 0
+
+[node name="Spacer" type="Control" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BtnStartMatch" type="Button" parent="VBox/MainHBox/LeftPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "🚀 開始多人競賽"
+
+[node name="MidPanel" type="Panel" parent="VBox/MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/MainHBox/MidPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="QRTitle" type="Label" parent="VBox/MainHBox/MidPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "📱 手機相機掃碼作答"
+horizontal_alignment = 1
+
+[node name="QRContainer" type="CenterContainer" parent="VBox/MainHBox/MidPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 190)
+
+[node name="QRPlaceholder" type="Label" parent="VBox/MainHBox/MidPanel/VBox/QRContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.7, 0.8, 0.7)
+theme_override_font_sizes/font_size = 14
+text = "開房後自動生成 QR Code"
+
+[node name="WebUrlLabel" type="Label" parent="VBox/MainHBox/MidPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "網址: http://等待開房..."
+horizontal_alignment = 1
+
+[node name="RoomCodeLabel" type="Label" parent="VBox/MainHBox/MidPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
+theme_override_font_sizes/font_size = 13
+text = "房號: 8910 (電腦免打，支援自動搜尋)"
+horizontal_alignment = 1
+
+[node name="QRHint" type="Label" parent="VBox/MainHBox/MidPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "※ 手機免裝 App，相機對準即可開啟！\n※ 同 Wi-Fi 電腦打開玩家大廳自動列出"
+horizontal_alignment = 1
+
+[node name="RightPanel" type="Panel" parent="VBox/MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/MainHBox/RightPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="CountLabel" type="Label" parent="VBox/MainHBox/RightPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "已連線玩家 (共 0 人)"
+
+[node name="Scroll" type="ScrollContainer" parent="VBox/MainHBox/RightPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerListBox" type="VBoxContainer" parent="VBox/MainHBox/RightPanel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ChangePwdModal" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="Panel" parent="ChangePwdModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_overlay")
+
+[node name="Card" type="Panel" parent="ChangePwdModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -180.0
+offset_right = 220.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_card")
+
+[node name="Title" type="Label" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+text = "更改管理者密碼"
+horizontal_alignment = 1
+
+[node name="OldPwdInput" type="LineEdit" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 64.0
+offset_right = -32.0
+offset_bottom = 104.0
+grow_horizontal = 2
+placeholder_text = "輸入目前密碼"
+secret = true
+
+[node name="NewPwdInput" type="LineEdit" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 114.0
+offset_right = -32.0
+offset_bottom = 154.0
+grow_horizontal = 2
+placeholder_text = "新密碼 (至少 4 碼)"
+secret = true
+
+[node name="ConfirmPwdInput" type="LineEdit" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 164.0
+offset_right = -32.0
+offset_bottom = 204.0
+grow_horizontal = 2
+placeholder_text = "再次輸入新密碼"
+secret = true
+
+[node name="MsgLabel" type="Label" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 32.0
+offset_top = 212.0
+offset_right = -32.0
+offset_bottom = 236.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="ChangePwdModal/Card"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -64.0
+offset_right = -32.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="BtnSave" type="Button" parent="ChangePwdModal/Card/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "確認修改"
+
+[node name="BtnCancel" type="Button" parent="ChangePwdModal/Card/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "取消"

@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3 uid="uid://c2racetheme001"]
+
+[ext_resource type="Script" path="res://scenes/themes/race_theme.gd" id="1_racetheme"]
+[ext_resource type="Script" path="res://scenes/themes/race_background.gd" id="2_racebg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/runner_character.tscn" id="3_runner"]
+[ext_resource type="Texture2D" path="res://assets/textures/circle_particle.png" id="4_circle"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_speed"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 300, 1)
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 600.0
+initial_velocity_max = 1200.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.8
+color = Color(1, 0.95, 0.7, 0.7)
+
+[node name="RaceTheme" type="Node2D"]
+script = ExtResource("1_racetheme")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyVisual" type="Node2D" parent="ParallaxBackground/SkyLayer"]
+script = ExtResource("2_racebg")
+layer_type = "sky"
+
+[node name="MountainsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.18, 0)
+motion_mirroring = Vector2(1400, 0)
+
+[node name="MountainsVisual" type="Node2D" parent="ParallaxBackground/MountainsLayer"]
+script = ExtResource("2_racebg")
+layer_type = "mountains"
+
+[node name="CloudsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.35, 0)
+motion_mirroring = Vector2(1400, 0)
+
+[node name="CloudsVisual" type="Node2D" parent="ParallaxBackground/CloudsLayer"]
+script = ExtResource("2_racebg")
+layer_type = "clouds"
+
+[node name="TrackLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(1, 0)
+motion_mirroring = Vector2(1400, 0)
+
+[node name="TrackVisual" type="Node2D" parent="ParallaxBackground/TrackLayer"]
+script = ExtResource("2_racebg")
+layer_type = "track"
+
+[node name="RunnerKapi" parent="." instance=ExtResource("3_runner")]
+position = Vector2(200, 465)
+
+[node name="RunnerPlayer" parent="." instance=ExtResource("3_runner")]
+position = Vector2(220, 520)
+
+[node name="RunnerKuliu" parent="." instance=ExtResource("3_runner")]
+position = Vector2(190, 575)
+
+[node name="SpeedLinesParticles" type="GPUParticles2D" parent="."]
+position = Vector2(1180, 324)
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_speed")
+texture = ExtResource("4_circle")
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.4

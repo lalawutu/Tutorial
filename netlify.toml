@@ -1,0 +1,9 @@
+[build]
+  publish = "build/web"
+
+# Godot 4 Web (HTML5/WebAssembly) 必備跨來源隔離標頭 (SharedArrayBuffer)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Embedder-Policy = "require-corp"

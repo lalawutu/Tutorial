@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1mainscene01"]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/question_card.tscn" id="3_qcard"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="ThemeContainer" type="Node2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("2_hud")]
+
+[node name="QuestionCard" parent="CanvasLayer" instance=ExtResource("3_qcard")]

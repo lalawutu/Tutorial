@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3harvesttheme01"]
+
+[ext_resource type="Script" path="res://scenes/themes/harvest_theme.gd" id="1_harvesttheme"]
+[ext_resource type="Script" path="res://scenes/themes/harvest_background.gd" id="2_harvestbg"]
+[ext_resource type="PackedScene" path="res://scenes/characters/harvester_character.tscn" id="3_harvester"]
+
+[sub_resource type="Curve" id="Curve_slash"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="HarvestTheme" type="Node2D"]
+script = ExtResource("1_harvesttheme")
+
+[node name="HarvestBackground" type="Node2D" parent="."]
+script = ExtResource("2_harvestbg")
+
+[node name="HarvesterKapi" parent="." instance=ExtResource("3_harvester")]
+position = Vector2(240, 480)
+
+[node name="HarvesterPlayer" parent="." instance=ExtResource("3_harvester")]
+position = Vector2(460, 480)
+
+[node name="HarvesterKuliu" parent="." instance=ExtResource("3_harvester")]
+position = Vector2(680, 480)
+
+[node name="SickleSlash" type="Line2D" parent="."]
+width = 10.0
+width_curve = SubResource("Curve_slash")
+default_color = Color(1, 0.95, 0.65, 1)
+
+[node name="FlyingRiceContainer" type="Node2D" parent="."]

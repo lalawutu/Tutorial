@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>南排灣語極速街機 - 行動作答器</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .card {
+      background: #151c2c;
+      border: 1px solid #2d3748;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    h1 { font-size: 24px; color: #fbbf24; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: #94a3b8; margin-bottom: 24px; }
+    .input-group { margin-bottom: 20px; text-align: left; }
+    label { display: block; font-size: 14px; color: #cbd5e1; margin-bottom: 8px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-size: 18px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus { border-color: #38bdf8; }
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .btn-disabled { opacity: 0.5; pointer-events: none; }
+    
+    /* 等待大廳視圖 */
+    .pulse-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #38bdf8;
+      margin: 20px auto;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.8); opacity: 0.8; }
+    }
+    
+    /* 答題視圖 */
+    #view-question { display: none; width: 100%; max-width: 440px; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #3b82f6;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .prompt-box {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    .prompt-paiwan { font-size: 20px; font-weight: bold; color: #f8fafc; margin-bottom: 6px; }
+    .prompt-chinese { font-size: 14px; color: #94a3b8; }
+    
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .opt-btn {
+      padding: 20px 12px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 85px;
+      transition: transform 0.1s, filter 0.2s;
+    }
+    .opt-btn:active { transform: scale(0.95); }
+    .opt-1 { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .opt-2 { background: linear-gradient(135deg, #b45309, #d97706); }
+    .opt-3 { background: linear-gradient(135deg, #047857, #059669); }
+    .opt-4 { background: linear-gradient(135deg, #6d28d9, #7c3aed); }
+    .opt-selected { outline: 4px solid #facc15; filter: brightness(1.2); }
+    
+    .feedback-banner {
+      min-height: 38px;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fb-correct { background: #065f46; color: #34d399; }
+    .fb-wrong { background: #7f1d1d; color: #f87171; }
+    .fb-waiting { background: #1e293b; color: #94a3b8; }
+    
+    /* 結算視圖 */
+    #view-settlement { display: none; }
+    .medal-icon { font-size: 48px; margin-bottom: 8px; }
+    .rank-text { font-size: 26px; color: #facc15; font-weight: bold; margin-bottom: 4px; }
+    .score-text { font-size: 32px; font-weight: bold; color: #38bdf8; margin-bottom: 12px; }
+    .honor-title {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      color: #fde047;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 登入視圖 -->
+  <div id="view-login" class="card">
+    <h1>🎮 南排灣語極速街機</h1>
+    <div class="subtitle">📱 手機掃碼作答器</div>
+    <div class="input-group">
+      <label for="input-nickname">請輸入玩家暱稱：</label>
+      <input type="text" id="input-nickname" placeholder="例如：Kapi 或 小明" maxlength="12" autofocus>
+    </div>
+    <button id="btn-join" class="btn btn-primary">🚀 加入房間</button>
+  </div>
+
+  <!-- 2. 等待開始大廳視圖 -->
+  <div id="view-waiting" class="card" style="display: none;">
+    <div class="pulse-ring"></div>
+    <h1 id="waiting-player-name">你好！</h1>
+    <div class="subtitle" style="color: #38bdf8; font-weight: bold;">✅ 已成功連線至主機</div>
+    <p style="color: #cbd5e1; font-size: 15px; line-height: 1.6;">請看大螢幕！<br>等待房主按下開始競賽...</p>
+  </div>
+
+  <!-- 3. 遊戲進行作答視圖 -->
+  <div id="view-question">
+    <div class="top-bar">
+      <span id="q-index" style="color: #facc15; font-weight: bold;">題目 1 / 20</span>
+      <span id="player-score" style="color: #38bdf8; font-weight: bold;">0 分</span>
+      <span id="player-combo" style="color: #f97316; font-weight: bold;">🔥 0</span>
+    </div>
+    <div class="prompt-box">
+      <div id="q-type" class="badge">【聽音快選】</div>
+      <div id="q-paiwan" class="prompt-paiwan">inu ti Kapi ata ti Kuliu?</div>
+      <div id="q-hint" class="prompt-chinese">聽語音選出相應的中文語意</div>
+    </div>
+    <div class="options-grid" id="options-grid">
+      <button class="opt-btn opt-1" onclick="sendAnswer(0)">[1]<br><span id="opt-text-0">選項 1</span></button>
+      <button class="opt-btn opt-2" onclick="sendAnswer(1)">[2]<br><span id="opt-text-1">選項 2</span></button>
+      <button class="opt-btn opt-3" onclick="sendAnswer(2)">[3]<br><span id="opt-text-2">選項 3</span></button>
+      <button class="opt-btn opt-4" onclick="sendAnswer(3)">[4]<br><span id="opt-text-3">選項 4</span></button>
+    </div>
+    <div id="feedback-banner" class="feedback-banner fb-waiting">請點擊上方按鈕作答</div>
+  </div>
+
+  <!-- 4. 結算視圖 -->
+  <div id="view-settlement" class="card">
+    <div class="medal-icon" id="settle-medal">🏆</div>
+    <div class="rank-text" id="settle-rank">第 1 名</div>
+    <div class="score-text" id="settle-score">1850 分</div>
+    <div class="honor-title" id="settle-honor">如台灣黑熊般勇猛／百合花之最高榮耀</div>
+    <p style="color: #94a3b8; font-size: 14px;">太棒了！請看大螢幕總結算</p>
+  </div>
+
+  <script>
+    let ws = null;
+    let nickname = "";
+    let currentOptions = [];
+    let hasAnsweredCurrentQuestion = false;
+
+    const viewLogin = document.getElementById("view-login");
+    const viewWaiting = document.getElementById("view-waiting");
+    const viewQuestion = document.getElementById("view-question");
+    const viewSettlement = document.getElementById("view-settlement");
+
+    const inputNickname = document.getElementById("input-nickname");
+    const btnJoin = document.getElementById("btn-join");
+    const feedbackBanner = document.getElementById("feedback-banner");
+
+    function switchView(view) {
+      viewLogin.style.display = "none";
+      viewWaiting.style.display = "none";
+      viewQuestion.style.display = "none";
+      viewSettlement.style.display = "none";
+      view.style.display = "block";
+    }
+
+    btnJoin.addEventListener("click", () => {
+      nickname = inputNickname.value.trim();
+      if (!nickname) {
+        alert("請輸入暱稱！");
+        return;
+      }
+      btnJoin.classList.add("btn-disabled");
+      connectWebSocket();
+    });
+
+    inputNickname.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") btnJoin.click();
+    });
+
+    function connectWebSocket() {
+      const host = window.location.hostname || "127.0.0.1";
+      const wsUrl = "ws://" + host + ":8913";
+      
+      try {
+        ws = new WebSocket(wsUrl);
+      } catch (e) {
+        alert("無法連線到主機: " + e);
+        btnJoin.classList.remove("btn-disabled");
+        return;
+      }
+
+      ws.onopen = () => {
+        // 發送加入請求
+        ws.send(JSON.stringify({ type: "join", name: nickname }));
+        document.getElementById("waiting-player-name").innerText = "你好，" + nickname + "！";
+        switchView(viewWaiting);
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          handleServerMessage(msg);
+        } catch (e) {
+          console.error("Parse error:", e);
+        }
+      };
+
+      ws.onclose = () => {
+        alert("與主機連線已中斷");
+        btnJoin.classList.remove("btn-disabled");
+        switchView(viewLogin);
+      };
+
+      ws.onerror = (err) => {
+        console.error("WS error:", err);
+      };
+    }
+
+    function handleServerMessage(msg) {
+      if (msg.type === "question_started") {
+        hasAnsweredCurrentQuestion = false;
+        switchView(viewQuestion);
+        
+        document.getElementById("q-index").innerText = "題目 " + msg.index + " / " + msg.total;
+        document.getElementById("q-type").innerText = (msg.q_type === "speed_cloze") ? "【極速填空】" : "【聽音快選】";
+        document.getElementById("q-paiwan").innerText = msg.prompt || "";
+        document.getElementById("q-hint").innerText = msg.hint || "";
+
+        currentOptions = msg.options || [];
+        for (let i = 0; i < 4; i++) {
+          const btn = document.querySelectorAll(".opt-btn")[i];
+          btn.classList.remove("opt-selected", "btn-disabled");
+          const optSpan = document.getElementById("opt-text-" + i);
+          if (i < currentOptions.length) {
+            btn.style.display = "flex";
+            optSpan.innerText = currentOptions[i];
+          } else {
+            btn.style.display = "none";
+          }
+        }
+        feedbackBanner.className = "feedback-banner fb-waiting";
+        feedbackBanner.innerText = "請點擊上方按鈕作答";
+      } else if (msg.type === "answer_result") {
+        if (msg.is_correct) {
+          feedbackBanner.className = "feedback-banner fb-correct";
+          feedbackBanner.innerText = "🎉 答對了！+" + msg.earned + " 分";
+          if (navigator.vibrate) navigator.vibrate([40, 60, 40]);
+        } else {
+          feedbackBanner.className = "feedback-banner fb-wrong";
+          feedbackBanner.innerText = msg.is_second_try ? "答錯！正解: " + msg.correct_answer : "答錯，還有一次機會！";
+          if (navigator.vibrate) navigator.vibrate(120);
+          if (!msg.is_second_try) {
+            // 第一次答錯允許再次作答
+            hasAnsweredCurrentQuestion = false;
+            document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("btn-disabled"));
+          }
+        }
+        if (msg.total_score !== undefined) {
+          document.getElementById("player-score").innerText = msg.total_score + " 分";
+        }
+        if (msg.combo !== undefined) {
+          document.getElementById("player-combo").innerText = "🔥 " + msg.combo;
+        }
+      } else if (msg.type === "game_finished") {
+        switchView(viewSettlement);
+        const rank = msg.rank || 1;
+        const medals = ["🥇", "🥈", "🥉"];
+        document.getElementById("settle-medal").innerText = medals[rank - 1] || "🏅";
+        document.getElementById("settle-rank").innerText = "第 " + rank + " 名";
+        document.getElementById("settle-score").innerText = (msg.score || 0) + " 分";
+        document.getElementById("settle-honor").innerText = msg.title_chinese || "努力不懈的族語好選手";
+      }
+    }
+
+    function sendAnswer(idx) {
+      if (hasAnsweredCurrentQuestion || idx >= currentOptions.length) return;
+      hasAnsweredCurrentQuestion = true;
+
+      if (navigator.vibrate) navigator.vibrate(40);
+      
+      const buttons = document.querySelectorAll(".opt-btn");
+      buttons[idx].classList.add("opt-selected");
+      buttons.forEach(b => b.classList.add("btn-disabled"));
+
+      feedbackBanner.className = "feedback-banner fb-waiting";
+      feedbackBanner.innerText = "答案已送出，等待開獎...";
+
+      const chosenOption = currentOptions[idx];
+      ws.send(JSON.stringify({
+        type: "submit_answer",
+        option: chosenOption
+      }));
+    }
+  </script>
+</body>
+</html>

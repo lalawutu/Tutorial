@@ -1,0 +1,91 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2harvestchar01"]
+
+[ext_resource type="Script" path="res://scenes/characters/harvester_character.gd" id="1_harvester"]
+[ext_resource type="Script" path="res://scenes/characters/harvester_visual.gd" id="2_visual"]
+[ext_resource type="Script" path="res://scenes/characters/basket_visual.gd" id="3_basket"]
+[ext_resource type="Texture2D" path="res://assets/textures/spark_particle.png" id="4_spark"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gold"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 120.0
+initial_velocity_max = 240.0
+gravity = Vector3(0, 180, 0)
+scale_min = 0.5
+scale_max = 1.2
+color = Color(1, 0.88, 0.35, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nametag"]
+bg_color = Color(0.08, 0.1, 0.14, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HarvesterCharacter" type="Node2D"]
+script = ExtResource("1_harvester")
+
+[node name="BodyRoot" type="Node2D" parent="."]
+
+[node name="VisualArt" type="Node2D" parent="BodyRoot"]
+script = ExtResource("2_visual")
+
+[node name="Basket" type="Node2D" parent="."]
+position = Vector2(0, 24)
+
+[node name="BasketVisual" type="Node2D" parent="Basket"]
+script = ExtResource("3_basket")
+
+[node name="SparkleParticles" type="GPUParticles2D" parent="Basket"]
+position = Vector2(0, -14)
+emitting = false
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_gold")
+texture = ExtResource("4_spark")
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.85
+
+[node name="NameTag" type="Node2D" parent="."]
+position = Vector2(0, -50)
+
+[node name="Panel" type="Panel" parent="NameTag"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -12.0
+offset_right = 40.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nametag")
+
+[node name="HBox" type="HBoxContainer" parent="NameTag"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -10.0
+offset_right = 38.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="NameTag/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "你"
+
+[node name="ScoreLabel" type="Label" parent="NameTag/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 11
+text = "0分"

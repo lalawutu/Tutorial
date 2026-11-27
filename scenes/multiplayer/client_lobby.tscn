@@ -1,0 +1,230 @@
+[gd_scene load_steps=6 format=3 uid="uid://e7clientlobby01"]
+
+[ext_resource type="Script" path="res://scenes/multiplayer/client_lobby.gd" id="1_clientlobby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.08, 0.1, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.12, 0.14, 0.22, 0.95)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.14, 0.2, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_auto_box"]
+bg_color = Color(0.16, 0.2, 0.3, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="ClientLobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_clientlobby")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -260.0
+offset_right = 300.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 24
+text = "🙋 加入多人競賽 (支援一鍵自動連線)"
+horizontal_alignment = 1
+
+[node name="Card" type="Panel" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 470)
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBox/Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="LabelNick" type="Label" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "你的暱稱:"
+
+[node name="NicknameInput" type="LineEdit" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 38)
+theme_override_font_sizes/font_size = 15
+text = "玩家"
+placeholder_text = "輸入暱稱"
+
+[node name="LabelAutoRooms" type="Label" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "🔍 區域網路自動搜尋到的房間:"
+
+[node name="AutoRoomsPanel" type="Panel" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 110)
+theme_override_styles/panel = SubResource("StyleBoxFlat_auto_box")
+
+[node name="Scroll" type="ScrollContainer" parent="VBox/Card/VBoxContainer/AutoRoomsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoomsList" type="VBoxContainer" parent="VBox/Card/VBoxContainer/AutoRoomsPanel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="SearchingHint" type="Label" parent="VBox/Card/VBoxContainer/AutoRoomsPanel/Scroll/RoomsList"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.8, 0.9, 0.7)
+theme_override_font_sizes/font_size = 13
+text = "正在搜尋同 Wi-Fi 房主房間... (免輸 IP，出現即可點擊一鍵加入)"
+
+[node name="HSeparator" type="HSeparator" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+
+[node name="ManualLabel" type="Label" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "手動連線備用 (若未自動搜尋到):"
+
+[node name="ManualHBox" type="HBoxContainer" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IPInput" type="LineEdit" parent="VBox/Card/VBoxContainer/ManualHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 36)
+theme_override_font_sizes/font_size = 14
+text = "127.0.0.1"
+placeholder_text = "主機 IP (例 192.168.1.100)"
+
+[node name="PortInput" type="LineEdit" parent="VBox/Card/VBoxContainer/ManualHBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(90, 36)
+theme_override_font_sizes/font_size = 14
+text = "8910"
+placeholder_text = "8910"
+
+[node name="StatusLabel" type="Label" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="VBox/Card/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 16
+
+[node name="BtnBack" type="Button" parent="VBox/Card/VBoxContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "返回主選單"
+
+[node name="BtnJoin" type="Button" parent="VBox/Card/VBoxContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "手動連線加入"
+
+[node name="WaitingPanel" type="Panel" parent="VBox"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(0, 470)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="VBox/WaitingPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="WaitingLabel" type="Label" parent="VBox/WaitingPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "🟢 連線成功！等待房主開啟比賽..."
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="VBox/WaitingPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlayerListBox" type="VBoxContainer" parent="VBox/WaitingPanel/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="BtnLeave" type="Button" parent="VBox/WaitingPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+focus_mode = 0
+text = "離開房間"

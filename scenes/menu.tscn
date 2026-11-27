@@ -1,0 +1,330 @@
+[gd_scene load_steps=5 format=3 uid="uid://e3menuscene01"]
+
+[ext_resource type="Script" path="res://scenes/menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.08, 0.1, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_overlay"]
+bg_color = Color(0, 0, 0, 0.75)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_card"]
+bg_color = Color(0.12, 0.14, 0.2, 0.98)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 12
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -280.0
+offset_right = 380.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 34
+text = "南排灣語極速街機"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 0.8)
+theme_override_font_sizes/font_size = 15
+text = "Pinayuanan Speed Arcade • 聽音快選與極速填空"
+horizontal_alignment = 1
+
+[node name="TopModeSelect" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BtnSingle" type="Button" parent="VBox/TopModeSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "👤 一個人玩"
+
+[node name="BtnMulti" type="Button" parent="VBox/TopModeSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 48)
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "👥 多人模式"
+
+[node name="HSeparator1" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="SingleContainer" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DiffLabel" type="Label" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "挑戰難度 (對手電腦實力)"
+
+[node name="DifficultySelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnEasy" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "🌱 簡單"
+
+[node name="BtnMedium" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "🔥 中等"
+
+[node name="BtnHard" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 40)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "⚡ 困難"
+
+[node name="LessonLabel" type="Label" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "選擇學習課次"
+
+[node name="LessonSelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BtnLesson2" type="Button" parent="VBox/SingleContainer/LessonSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "🏁 第 2 課〈賽跑〉"
+
+[node name="BtnLesson3" type="Button" parent="VBox/SingleContainer/LessonSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 46)
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "🌾 第 3 課〈豐收〉"
+
+[node name="TypeLabel" type="Label" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "選擇挑戰題型"
+
+[node name="TypeSelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnListen" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "🎧 聽音快選"
+
+[node name="BtnCloze" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "⚡ 極速填空"
+
+[node name="BtnAll" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "🔥 混合全挑戰"
+
+[node name="Spacer" type="Control" parent="VBox/SingleContainer"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="VBox/SingleContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🚀 開始遊戲 (START)"
+
+[node name="MultiContainer" type="VBoxContainer" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MultiDesc" type="Label" parent="VBox/MultiContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "多人競賽大廳：支援區網連線多人即時搶答對戰"
+horizontal_alignment = 1
+
+[node name="BtnAdminLobby" type="Button" parent="VBox/MultiContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "🔑 管理者開啟大廳 (需密碼)"
+
+[node name="BtnPlayerJoin" type="Button" parent="VBox/MultiContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "🙋 玩家加入大廳 (輸入 IP/房號)"
+
+[node name="PasswordModal" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overlay" type="Panel" parent="PasswordModal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_overlay")
+
+[node name="Card" type="Panel" parent="PasswordModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -120.0
+offset_right = 220.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_card")
+
+[node name="Title" type="Label" parent="PasswordModal/Card"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 48.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "管理者身分驗證"
+horizontal_alignment = 1
+
+[node name="PasswordInput" type="LineEdit" parent="PasswordModal/Card"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -22.0
+offset_right = 160.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+placeholder_text = "請輸入管理者密碼"
+alignment = 1
+secret = true
+
+[node name="ErrorLabel" type="Label" parent="PasswordModal/Card"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = 28.0
+offset_right = 180.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.3, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="PasswordModal/Card"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -54.0
+offset_right = -30.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="BtnCancel" type="Button" parent="PasswordModal/Card/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "取消"
+
+[node name="BtnConfirm" type="Button" parent="PasswordModal/Card/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "確認進入"

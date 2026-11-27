@@ -1,0 +1,12 @@
+# System & Editor
+.DS_Store
+.agent/
+.godot/
+/android/
+
+# Build artifacts & exports
+build/
+dist/
+
+# Netlify state
+.netlify/

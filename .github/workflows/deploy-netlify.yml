@@ -1,0 +1,82 @@
+name: Export Godot 4 Web & Deploy to Netlify
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  export-and-deploy:
+    runs-on: ubuntu-latest
+    name: Build Web & Deploy to Netlify
+
+    steps:
+      - name: 📥 下載專案代碼 (Checkout)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: ⚙️ 安裝 Godot 4 與 Web 匯出範本
+        env:
+          GODOT_VERSION: "4.7.2"
+        run: |
+          mkdir -p ~/.local/bin
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+          echo "下載 Godot ${GODOT_VERSION} Linux 版..."
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip -q Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/.local/bin/godot
+          chmod +x ~/.local/bin/godot
+          rm -f Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+
+          echo "下載 Web 匯出範本 (Export Templates)..."
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -f Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: 🎮 自動匯出遊戲為 Web 網頁版 (HTML5/Wasm)
+        run: |
+          mkdir -p build/web
+          godot --headless --export-release "Web" build/web/index.html
+          echo "匯出完成！檔案清單："
+          ls -lh build/web
+
+      - name: 📦 保存網頁版成品為 GitHub Artifact (供直接下載備份)
+        uses: actions/upload-artifact@v4
+        with:
+          name: paiwan-arcade-web-build
+          path: build/web/
+          retention-days: 14
+
+      - name: 🚀 部署至 Netlify (若已設定 Secrets)
+        if: env.NETLIFY_AUTH_TOKEN != '' && env.NETLIFY_SITE_ID != ''
+        uses: nwtgck/actions-netlify@v3.0
+        with:
+          publish-dir: './build/web'
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "GitHub Actions 自動發布: Commit ${{ github.sha }}"
+          enable-pull-request-comment: false
+          enable-commit-comment: false
+          overwrites-pull-request-comment: false
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+
+      - name: ℹ️ 提示未綁定 Netlify Secrets
+        if: env.NETLIFY_AUTH_TOKEN == '' || env.NETLIFY_SITE_ID == ''
+        run: |
+          echo "=========================================================================="
+          echo "💡 網頁版遊戲已成功編譯完成！"
+          echo "如需自動部署至 Netlify，請至 GitHub 儲存庫設定 (Settings -> Secrets and variables -> Actions) 新增："
+          echo "1. NETLIFY_AUTH_TOKEN (Netlify 個人 Access Token)"
+          echo "2. NETLIFY_SITE_ID (Netlify 站點 API ID)"
+          echo "目前已將編譯好的檔案儲存在上方 Artifacts 列表中供手動下載使用。"
+          echo "=========================================================================="
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

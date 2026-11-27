@@ -1,0 +1,954 @@
+{
+  "lesson_2": {
+    "id": "lesson_2",
+    "title": "第2課 賽跑",
+    "listen_and_select": [
+      {
+        "id": "l2_listen_01",
+        "type": "listen_and_select",
+        "paiwan": "inu ti Kapi ata ti Kuliu?",
+        "chinese": "Kapi 和 Kuliu 在哪裡？",
+        "audio": "res://assets/audio/l2_01.mp3",
+        "prompt": "inu ti Kapi ata ti Kuliu?",
+        "correct_answer": "Kapi 和 Kuliu 在哪裡？",
+        "options": [
+          "Kapi 和 Kuliu 在哪裡？",
+          "Umi 和 Ljebaw 在哪裡？",
+          "因為她每天晚上專心學習唱歌。",
+          "他們正在比賽誰跑得比較快。"
+        ]
+      },
+      {
+        "id": "l2_listen_02",
+        "type": "listen_and_select",
+        "paiwan": "i kakintuluqan tiamadju.",
+        "chinese": "他們在運動場上。",
+        "audio": "res://assets/audio/l2_02.mp3",
+        "prompt": "i kakintuluqan tiamadju.",
+        "correct_answer": "他們在運動場上。",
+        "options": [
+          "他們在運動場上。",
+          "他們在照相館。",
+          "誰走得比較慢？",
+          "當然是 Kuliu。"
+        ]
+      },
+      {
+        "id": "l2_listen_03",
+        "type": "listen_and_select",
+        "paiwan": "masasalasalaw tiamadju tu ki tima tja djaljaw a mintuluq.",
+        "chinese": "他們正在比賽誰跑得比較快。",
+        "audio": "res://assets/audio/l2_03.mp3",
+        "prompt": "masasalasalaw tiamadju tu ki tima tja djaljaw a mintuluq.",
+        "correct_answer": "他們正在比賽誰跑得比較快。",
+        "options": [
+          "他們正在比賽誰跑得比較快。",
+          "因為他每天努力練習跑步。",
+          "互相比賽摔跤誰比較有力。",
+          "因為她每天晚上專心學習唱歌。"
+        ]
+      },
+      {
+        "id": "l2_listen_04",
+        "type": "listen_and_select",
+        "paiwan": "tu ki tima tjai qayaw ta si kintuluqan?",
+        "chinese": "誰跑得贏？",
+        "audio": "res://assets/audio/l2_04.mp3",
+        "prompt": "tu ki tima tjai qayaw ta si kintuluqan?",
+        "correct_answer": "誰跑得贏？",
+        "options": [
+          "誰跑得贏？",
+          "（比較詞）",
+          "運動場",
+          "在哪裡"
+        ]
+      },
+      {
+        "id": "l2_listen_05",
+        "type": "listen_and_select",
+        "paiwan": "tjara ti Kuliu.",
+        "chinese": "當然是 Kuliu。",
+        "audio": "res://assets/audio/l2_05.mp3",
+        "prompt": "tjara ti Kuliu.",
+        "correct_answer": "當然是 Kuliu。",
+        "options": [
+          "當然是 Kuliu。",
+          "當然是 Cunuq。",
+          "他們在運動場上。",
+          "因為他每天努力練習跑步。"
+        ]
+      },
+      {
+        "id": "l2_listen_06",
+        "type": "listen_and_select",
+        "paiwan": "ayatua zemangazangal a kicaquan a mintuluq timadju a ljemita ta qadaw.",
+        "chinese": "因為他每天努力練習跑步。",
+        "audio": "res://assets/audio/l2_06.mp3",
+        "prompt": "ayatua zemangazangal a kicaquan a mintuluq timadju a ljemita ta qadaw.",
+        "correct_answer": "因為他每天努力練習跑步。",
+        "options": [
+          "因為他每天努力練習跑步。",
+          "互相比賽摔跤誰比較有力。",
+          "他們正在比賽誰跑得比較快。",
+          "當然是 Kuliu。"
+        ]
+      },
+      {
+        "id": "l2_listen_07",
+        "type": "listen_and_select",
+        "paiwan": "kakintuluqan",
+        "chinese": "運動場",
+        "audio": "res://assets/audio/l2_07.mp3",
+        "prompt": "kakintuluqan",
+        "correct_answer": "運動場",
+        "options": [
+          "運動場",
+          "在哪裡",
+          "比賽",
+          "前面"
+        ]
+      },
+      {
+        "id": "l2_listen_08",
+        "type": "listen_and_select",
+        "paiwan": "masasalasalaw",
+        "chinese": "比賽",
+        "audio": "res://assets/audio/l2_08.mp3",
+        "prompt": "masasalasalaw",
+        "correct_answer": "比賽",
+        "options": [
+          "比賽",
+          "前面",
+          "當然",
+          "哪裡"
+        ]
+      },
+      {
+        "id": "l2_listen_09",
+        "type": "listen_and_select",
+        "paiwan": "djaljaw",
+        "chinese": "快",
+        "audio": "res://assets/audio/l2_09.mp3",
+        "prompt": "djaljaw",
+        "correct_answer": "快",
+        "options": [
+          "快",
+          "比賽",
+          "前面",
+          "當然"
+        ]
+      },
+      {
+        "id": "l2_listen_10",
+        "type": "listen_and_select",
+        "paiwan": "tjai",
+        "chinese": "（比較詞）",
+        "audio": "res://assets/audio/l2_10.mp3",
+        "prompt": "tjai",
+        "correct_answer": "（比較詞）",
+        "options": [
+          "（比較詞）",
+          "誰跑得贏？",
+          "運動場",
+          "在哪裡"
+        ]
+      },
+      {
+        "id": "l2_listen_11",
+        "type": "listen_and_select",
+        "paiwan": "qayaw",
+        "chinese": "前面",
+        "audio": "res://assets/audio/l2_11.mp3",
+        "prompt": "qayaw",
+        "correct_answer": "前面",
+        "options": [
+          "前面",
+          "比賽",
+          "當然",
+          "哪裡"
+        ]
+      },
+      {
+        "id": "l2_listen_12",
+        "type": "listen_and_select",
+        "paiwan": "tjara",
+        "chinese": "當然",
+        "audio": "res://assets/audio/l2_12.mp3",
+        "prompt": "tjara",
+        "correct_answer": "當然",
+        "options": [
+          "當然",
+          "比賽",
+          "前面",
+          "哪裡"
+        ]
+      },
+      {
+        "id": "l2_listen_13",
+        "type": "listen_and_select",
+        "paiwan": "iyainuan",
+        "chinese": "在哪裡",
+        "audio": "res://assets/audio/l2_13.mp3",
+        "prompt": "iyainuan",
+        "correct_answer": "在哪裡",
+        "options": [
+          "在哪裡",
+          "運動場",
+          "比賽",
+          "前面"
+        ]
+      },
+      {
+        "id": "l2_listen_14",
+        "type": "listen_and_select",
+        "paiwan": "inu",
+        "chinese": "哪裡",
+        "audio": "res://assets/audio/l2_14.mp3",
+        "prompt": "inu",
+        "correct_answer": "哪裡",
+        "options": [
+          "哪裡",
+          "比賽",
+          "前面",
+          "當然"
+        ]
+      },
+      {
+        "id": "l2_listen_15",
+        "type": "listen_and_select",
+        "paiwan": "inu ti Umi kati Ljebaw?",
+        "chinese": "Umi 和 Ljebaw 在哪裡？",
+        "audio": "res://assets/audio/l2_15.mp3",
+        "prompt": "inu ti Umi kati Ljebaw?",
+        "correct_answer": "Umi 和 Ljebaw 在哪裡？",
+        "options": [
+          "Umi 和 Ljebaw 在哪裡？",
+          "Kapi 和 Kuliu 在哪裡？",
+          "因為她每天晚上專心學習唱歌。",
+          "他們正在比賽誰跑得比較快。"
+        ]
+      },
+      {
+        "id": "l2_listen_16",
+        "type": "listen_and_select",
+        "paiwan": "i kakisasingan tiamadju.",
+        "chinese": "他們在照相館。",
+        "audio": "res://assets/audio/l2_16.mp3",
+        "prompt": "i kakisasingan tiamadju.",
+        "correct_answer": "他們在照相館。",
+        "options": [
+          "他們在照相館。",
+          "誰走得比較慢？",
+          "他們在運動場上。",
+          "誰跑得贏？"
+        ]
+      },
+      {
+        "id": "l2_listen_17",
+        "type": "listen_and_select",
+        "paiwan": "mare masasalasalaw tui tima tja puqizing a iqevet.",
+        "chinese": "互相比賽摔跤誰比較有力。",
+        "audio": "res://assets/audio/l2_17.mp3",
+        "prompt": "mare masasalasalaw tui tima tja puqizing a iqevet.",
+        "correct_answer": "互相比賽摔跤誰比較有力。",
+        "options": [
+          "互相比賽摔跤誰比較有力。",
+          "因為他每天努力練習跑步。",
+          "他們正在比賽誰跑得比較快。",
+          "當然是 Kuliu。"
+        ]
+      },
+      {
+        "id": "l2_listen_18",
+        "type": "listen_and_select",
+        "paiwan": "tu i tima tjai vililj a djemavac?",
+        "chinese": "誰走得比較慢？",
+        "audio": "res://assets/audio/l2_18.mp3",
+        "prompt": "tu i tima tjai vililj a djemavac?",
+        "correct_answer": "誰走得比較慢？",
+        "options": [
+          "誰走得比較慢？",
+          "他們在照相館。",
+          "他們在運動場上。",
+          "誰跑得贏？"
+        ]
+      },
+      {
+        "id": "l2_listen_19",
+        "type": "listen_and_select",
+        "paiwan": "tjara ti Cunuq.",
+        "chinese": "當然是 Cunuq。",
+        "audio": "res://assets/audio/l2_19.mp3",
+        "prompt": "tjara ti Cunuq.",
+        "correct_answer": "當然是 Cunuq。",
+        "options": [
+          "當然是 Cunuq。",
+          "當然是 Kuliu。",
+          "他們在運動場上。",
+          "因為他每天努力練習跑步。"
+        ]
+      },
+      {
+        "id": "l2_listen_20",
+        "type": "listen_and_select",
+        "paiwan": "ayata ipaquliqulid a itulu ta semenai timadju a ljemita ta vengin.",
+        "chinese": "因為她每天晚上專心學習唱歌。",
+        "audio": "res://assets/audio/l2_20.mp3",
+        "prompt": "ayata ipaquliqulid a itulu ta semenai timadju a ljemita ta vengin.",
+        "correct_answer": "因為她每天晚上專心學習唱歌。",
+        "options": [
+          "因為她每天晚上專心學習唱歌。",
+          "他們正在比賽誰跑得比較快。",
+          "因為他每天努力練習跑步。",
+          "互相比賽摔跤誰比較有力。"
+        ]
+      }
+    ],
+    "speed_cloze": [
+      {
+        "id": "l2_cloze_01",
+        "type": "speed_cloze",
+        "paiwan": "inu ti Kapi ata ti Kuliu?",
+        "chinese": "Kapi 和 Kuliu 在哪裡？",
+        "audio": "res://assets/audio/l2_01.mp3",
+        "cloze_sentence": "inu ti Kapi _____ ti Kuliu?",
+        "correct_answer": "ata",
+        "options": [
+          "ata",
+          "kati",
+          "ti"
+        ]
+      },
+      {
+        "id": "l2_cloze_02",
+        "type": "speed_cloze",
+        "paiwan": "i kakintuluqan tiamadju.",
+        "chinese": "他們在運動場上。",
+        "audio": "res://assets/audio/l2_02.mp3",
+        "cloze_sentence": "i _____ tiamadju.",
+        "correct_answer": "kakintuluqan",
+        "options": [
+          "kakintuluqan",
+          "kakisasingan",
+          "kavuavuan"
+        ]
+      },
+      {
+        "id": "l2_cloze_03",
+        "type": "speed_cloze",
+        "paiwan": "masasalasalaw tiamadju tu ki tima tja djaljaw a mintuluq.",
+        "chinese": "他們正在比賽誰跑得比較快。",
+        "audio": "res://assets/audio/l2_03.mp3",
+        "cloze_sentence": "masasalasalaw tiamadju tu ki tima tja _____ a mintuluq.",
+        "correct_answer": "djaljaw",
+        "options": [
+          "djaljaw",
+          "qayaw",
+          "tjara"
+        ]
+      },
+      {
+        "id": "l2_cloze_04",
+        "type": "speed_cloze",
+        "paiwan": "tu ki tima tjai qayaw ta si kintuluqan?",
+        "chinese": "誰跑得贏？",
+        "audio": "res://assets/audio/l2_04.mp3",
+        "cloze_sentence": "tu ki tima tjai _____ ta si kintuluqan?",
+        "correct_answer": "qayaw",
+        "options": [
+          "qayaw",
+          "vililj",
+          "djaljaw"
+        ]
+      },
+      {
+        "id": "l2_cloze_05",
+        "type": "speed_cloze",
+        "paiwan": "tjara ti Kuliu.",
+        "chinese": "當然是 Kuliu。",
+        "audio": "res://assets/audio/l2_05.mp3",
+        "cloze_sentence": "_____ ti Kuliu.",
+        "correct_answer": "tjara",
+        "options": [
+          "tjara",
+          "ayata",
+          "inu"
+        ]
+      },
+      {
+        "id": "l2_cloze_06",
+        "type": "speed_cloze",
+        "paiwan": "ayatua zemangazangal a kicaquan a mintuluq timadju a ljemita ta qadaw.",
+        "chinese": "因為他每天努力練習跑步。",
+        "audio": "res://assets/audio/l2_06.mp3",
+        "cloze_sentence": "ayatua _____ a kicaquan a mintuluq timadju a ljemita ta qadaw.",
+        "correct_answer": "zemangazangal",
+        "options": [
+          "zemangazangal",
+          "masasalasalaw",
+          "mazelizeli"
+        ]
+      },
+      {
+        "id": "l2_cloze_07",
+        "type": "speed_cloze",
+        "paiwan": "inu ti Umi kati Ljebaw?",
+        "chinese": "Umi 和 Ljebaw 在哪裡？",
+        "audio": "res://assets/audio/l2_15.mp3",
+        "cloze_sentence": "inu ti Umi _____ Ljebaw?",
+        "correct_answer": "kati",
+        "options": [
+          "kati",
+          "ata",
+          "ti"
+        ]
+      },
+      {
+        "id": "l2_cloze_08",
+        "type": "speed_cloze",
+        "paiwan": "i kakisasingan tiamadju.",
+        "chinese": "他們在照相館。",
+        "audio": "res://assets/audio/l2_16.mp3",
+        "cloze_sentence": "i _____ tiamadju.",
+        "correct_answer": "kakisasingan",
+        "options": [
+          "kakisasingan",
+          "kakintuluqan",
+          "kavuavuan"
+        ]
+      },
+      {
+        "id": "l2_cloze_09",
+        "type": "speed_cloze",
+        "paiwan": "mare masasalasalaw tui tima tja puqizing a iqevet.",
+        "chinese": "互相比賽摔跤誰比較有力。",
+        "audio": "res://assets/audio/l2_17.mp3",
+        "cloze_sentence": "mare masasalasalaw tui tima tja _____ a iqevet.",
+        "correct_answer": "puqizing",
+        "options": [
+          "puqizing",
+          "djaljaw",
+          "marukuz"
+        ]
+      },
+      {
+        "id": "l2_cloze_10",
+        "type": "speed_cloze",
+        "paiwan": "tu i tima tjai vililj a djemavac?",
+        "chinese": "誰走得比較慢？",
+        "audio": "res://assets/audio/l2_18.mp3",
+        "cloze_sentence": "tu i tima tjai _____ a djemavac?",
+        "correct_answer": "vililj",
+        "options": [
+          "vililj",
+          "qayaw",
+          "djaljaw"
+        ]
+      },
+      {
+        "id": "l2_cloze_11",
+        "type": "speed_cloze",
+        "paiwan": "tjara ti Cunuq.",
+        "chinese": "當然是 Cunuq。",
+        "audio": "res://assets/audio/l2_19.mp3",
+        "cloze_sentence": "tjara ti _____.",
+        "correct_answer": "Cunuq",
+        "options": [
+          "Cunuq",
+          "Kuliu",
+          "Kapi"
+        ]
+      },
+      {
+        "id": "l2_cloze_12",
+        "type": "speed_cloze",
+        "paiwan": "ayata ipaquliqulid a itulu ta semenai timadju a ljemita ta vengin.",
+        "chinese": "因為她每天晚上專心學習唱歌。",
+        "audio": "res://assets/audio/l2_20.mp3",
+        "cloze_sentence": "ayata ipaquliqulid a itulu ta semenai timadju a ljemita ta _____.",
+        "correct_answer": "vengin",
+        "options": [
+          "vengin",
+          "qadaw",
+          "cavilj"
+        ]
+      }
+    ]
+  },
+  "lesson_3": {
+    "id": "lesson_3",
+    "title": "第3課 豐收",
+    "listen_and_select": [
+      {
+        "id": "l3_listen_01",
+        "type": "listen_and_select",
+        "paiwan": "isan qemuma a u ama.",
+        "chinese": "我的爸爸是一位農夫。",
+        "audio": "res://assets/audio/l3_01.mp3",
+        "prompt": "isan qemuma a u ama.",
+        "correct_answer": "我的爸爸是一位農夫。",
+        "options": [
+          "我的爸爸是一位農夫。",
+          "汗水弄溼了他的衣服。",
+          "長得好(植物)；慷慨",
+          "每天辛苦地在田裡耕作。"
+        ]
+      },
+      {
+        "id": "l3_listen_02",
+        "type": "listen_and_select",
+        "paiwan": "mazelizeli a karakuda i kavuavuan a ljemita ta qadaw.",
+        "chinese": "每天辛苦地在田裡耕作。",
+        "audio": "res://assets/audio/l3_02.mp3",
+        "prompt": "mazelizeli a karakuda i kavuavuan a ljemita ta qadaw.",
+        "correct_answer": "每天辛苦地在田裡耕作。",
+        "options": [
+          "每天辛苦地在田裡耕作。",
+          "我的爸爸是一位農夫。",
+          "汗水弄溼了他的衣服。",
+          "長得好(植物)；慷慨"
+        ]
+      },
+      {
+        "id": "l3_listen_03",
+        "type": "listen_and_select",
+        "paiwan": "maqadaqadaw a qulu ni madju.",
+        "chinese": "太陽曬了他的頭。",
+        "audio": "res://assets/audio/l3_03.mp3",
+        "prompt": "maqadaqadaw a qulu ni madju.",
+        "correct_answer": "太陽曬了他的頭。",
+        "options": [
+          "太陽曬了他的頭。",
+          "今年稻米長得很好。",
+          "爸爸高興得笑哈哈。",
+          "我的爸爸是一位農夫。"
+        ]
+      },
+      {
+        "id": "l3_listen_04",
+        "type": "listen_and_select",
+        "paiwan": "tjevetjeveng a itung ni madju ta zalangzangan.",
+        "chinese": "汗水弄溼了他的衣服。",
+        "audio": "res://assets/audio/l3_04.mp3",
+        "prompt": "tjevetjeveng a itung ni madju ta zalangzangan.",
+        "correct_answer": "汗水弄溼了他的衣服。",
+        "options": [
+          "汗水弄溼了他的衣服。",
+          "我的爸爸是一位農夫。",
+          "長得好(植物)；慷慨",
+          "每天辛苦地在田裡耕作。"
+        ]
+      },
+      {
+        "id": "l3_listen_05",
+        "type": "listen_and_select",
+        "paiwan": "na marukuz a vangalj na padai tucu a cavilj.",
+        "chinese": "今年稻米長得很好。",
+        "audio": "res://assets/audio/l3_05.mp3",
+        "prompt": "na marukuz a vangalj na padai tucu a cavilj.",
+        "correct_answer": "今年稻米長得很好。",
+        "options": [
+          "今年稻米長得很好。",
+          "爸爸高興得笑哈哈。",
+          "我的爸爸是一位農夫。",
+          "太陽曬了他的頭。"
+        ]
+      },
+      {
+        "id": "l3_listen_06",
+        "type": "listen_and_select",
+        "paiwan": "djemeli a padruqaqa ta levan ti ama.",
+        "chinese": "爸爸高興得笑哈哈。",
+        "audio": "res://assets/audio/l3_06.mp3",
+        "prompt": "djemeli a padruqaqa ta levan ti ama.",
+        "correct_answer": "爸爸高興得笑哈哈。",
+        "options": [
+          "爸爸高興得笑哈哈。",
+          "今年稻米長得很好。",
+          "我的爸爸是一位農夫。",
+          "太陽曬了他的頭。"
+        ]
+      },
+      {
+        "id": "l3_listen_07",
+        "type": "listen_and_select",
+        "paiwan": "isan",
+        "chinese": "專門",
+        "audio": "res://assets/audio/l3_07.mp3",
+        "prompt": "isan",
+        "correct_answer": "專門",
+        "options": [
+          "專門",
+          "務農",
+          "溼透",
+          "汗水"
+        ]
+      },
+      {
+        "id": "l3_listen_08",
+        "type": "listen_and_select",
+        "paiwan": "qemuma",
+        "chinese": "務農",
+        "audio": "res://assets/audio/l3_08.mp3",
+        "prompt": "qemuma",
+        "correct_answer": "務農",
+        "options": [
+          "務農",
+          "專門",
+          "溼透",
+          "汗水"
+        ]
+      },
+      {
+        "id": "l3_listen_09",
+        "type": "listen_and_select",
+        "paiwan": "mazelizeli",
+        "chinese": "辛苦的",
+        "audio": "res://assets/audio/l3_09.mp3",
+        "prompt": "mazelizeli",
+        "correct_answer": "辛苦的",
+        "options": [
+          "辛苦的",
+          "曬太陽",
+          "笑哈哈",
+          "專門"
+        ]
+      },
+      {
+        "id": "l3_listen_10",
+        "type": "listen_and_select",
+        "paiwan": "maqadaqadaw",
+        "chinese": "曬太陽",
+        "audio": "res://assets/audio/l3_10.mp3",
+        "prompt": "maqadaqadaw",
+        "correct_answer": "曬太陽",
+        "options": [
+          "曬太陽",
+          "辛苦的",
+          "笑哈哈",
+          "專門"
+        ]
+      },
+      {
+        "id": "l3_listen_11",
+        "type": "listen_and_select",
+        "paiwan": "tjevetjeveng",
+        "chinese": "溼透",
+        "audio": "res://assets/audio/l3_11.mp3",
+        "prompt": "tjevetjeveng",
+        "correct_answer": "溼透",
+        "options": [
+          "溼透",
+          "專門",
+          "務農",
+          "汗水"
+        ]
+      },
+      {
+        "id": "l3_listen_12",
+        "type": "listen_and_select",
+        "paiwan": "zalangzangan",
+        "chinese": "汗水",
+        "audio": "res://assets/audio/l3_12.mp3",
+        "prompt": "zalangzangan",
+        "correct_answer": "汗水",
+        "options": [
+          "汗水",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_13",
+        "type": "listen_and_select",
+        "paiwan": "marukuz",
+        "chinese": "長得好(植物)；慷慨",
+        "audio": "res://assets/audio/l3_13.mp3",
+        "prompt": "marukuz",
+        "correct_answer": "長得好(植物)；慷慨",
+        "options": [
+          "長得好(植物)；慷慨",
+          "我的爸爸是一位農夫。",
+          "汗水弄溼了他的衣服。",
+          "每天辛苦地在田裡耕作。"
+        ]
+      },
+      {
+        "id": "l3_listen_14",
+        "type": "listen_and_select",
+        "paiwan": "padruqaqa",
+        "chinese": "笑哈哈",
+        "audio": "res://assets/audio/l3_14.mp3",
+        "prompt": "padruqaqa",
+        "correct_answer": "笑哈哈",
+        "options": [
+          "笑哈哈",
+          "辛苦的",
+          "曬太陽",
+          "專門"
+        ]
+      },
+      {
+        "id": "l3_listen_15",
+        "type": "listen_and_select",
+        "paiwan": "isan cinunan",
+        "chinese": "獵人",
+        "audio": "res://assets/audio/l3_15.mp3",
+        "prompt": "isan cinunan",
+        "correct_answer": "獵人",
+        "options": [
+          "獵人",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_16",
+        "type": "listen_and_select",
+        "paiwan": "isan i ciqan",
+        "chinese": "漁夫",
+        "audio": "res://assets/audio/l3_16.mp3",
+        "prompt": "isan i ciqan",
+        "correct_answer": "漁夫",
+        "options": [
+          "漁夫",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_17",
+        "type": "listen_and_select",
+        "paiwan": "isan temulu",
+        "chinese": "教師",
+        "audio": "res://assets/audio/l3_17.mp3",
+        "prompt": "isan temulu",
+        "correct_answer": "教師",
+        "options": [
+          "教師",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_18",
+        "type": "listen_and_select",
+        "paiwan": "isan emunting",
+        "chinese": "駕駛",
+        "audio": "res://assets/audio/l3_18.mp3",
+        "prompt": "isan emunting",
+        "correct_answer": "駕駛",
+        "options": [
+          "駕駛",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_19",
+        "type": "listen_and_select",
+        "paiwan": "kisan kemesa",
+        "chinese": "廚師",
+        "audio": "res://assets/audio/l3_19.mp3",
+        "prompt": "kisan kemesa",
+        "correct_answer": "廚師",
+        "options": [
+          "廚師",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      },
+      {
+        "id": "l3_listen_20",
+        "type": "listen_and_select",
+        "paiwan": "kisan pucemel",
+        "chinese": "醫生",
+        "audio": "res://assets/audio/l3_20.mp3",
+        "prompt": "kisan pucemel",
+        "correct_answer": "醫生",
+        "options": [
+          "醫生",
+          "專門",
+          "務農",
+          "溼透"
+        ]
+      }
+    ],
+    "speed_cloze": [
+      {
+        "id": "l3_cloze_01",
+        "type": "speed_cloze",
+        "paiwan": "isan qemuma a u ama.",
+        "chinese": "我的爸爸是一位農夫。",
+        "audio": "res://assets/audio/l3_01.mp3",
+        "cloze_sentence": "isan _____ a u ama.",
+        "correct_answer": "qemuma",
+        "options": [
+          "qemuma",
+          "karakuda",
+          "cinunan"
+        ]
+      },
+      {
+        "id": "l3_cloze_02",
+        "type": "speed_cloze",
+        "paiwan": "mazelizeli a karakuda i kavuavuan a ljemita ta qadaw.",
+        "chinese": "每天辛苦地在田裡耕作。",
+        "audio": "res://assets/audio/l3_02.mp3",
+        "cloze_sentence": "_____ a karakuda i kavuavuan a ljemita ta qadaw.",
+        "correct_answer": "mazelizeli",
+        "options": [
+          "mazelizeli",
+          "zemangazangal",
+          "marukuz"
+        ]
+      },
+      {
+        "id": "l3_cloze_03",
+        "type": "speed_cloze",
+        "paiwan": "maqadaqadaw a qulu ni madju.",
+        "chinese": "太陽曬了他的頭。",
+        "audio": "res://assets/audio/l3_03.mp3",
+        "cloze_sentence": "maqadaqadaw a _____ ni madju.",
+        "correct_answer": "qulu",
+        "options": [
+          "qulu",
+          "itung",
+          "padai"
+        ]
+      },
+      {
+        "id": "l3_cloze_04",
+        "type": "speed_cloze",
+        "paiwan": "tjevetjeveng a itung ni madju ta zalangzangan.",
+        "chinese": "汗水弄溼了他的衣服。",
+        "audio": "res://assets/audio/l3_04.mp3",
+        "cloze_sentence": "tjevetjeveng a itung ni madju ta _____.",
+        "correct_answer": "zalangzangan",
+        "options": [
+          "zalangzangan",
+          "vangalj",
+          "qadaw"
+        ]
+      },
+      {
+        "id": "l3_cloze_05",
+        "type": "speed_cloze",
+        "paiwan": "na marukuz a vangalj na padai tucu a cavilj.",
+        "chinese": "今年稻米長得很好。",
+        "audio": "res://assets/audio/l3_05.mp3",
+        "cloze_sentence": "na _____ a vangalj na padai tucu a cavilj.",
+        "correct_answer": "marukuz",
+        "options": [
+          "marukuz",
+          "mazelizeli",
+          "tjevetjeveng"
+        ]
+      },
+      {
+        "id": "l3_cloze_06",
+        "type": "speed_cloze",
+        "paiwan": "djemeli a padruqaqa ta levan ti ama.",
+        "chinese": "爸爸高興得笑哈哈。",
+        "audio": "res://assets/audio/l3_06.mp3",
+        "cloze_sentence": "djemeli a _____ ta levan ti ama.",
+        "correct_answer": "padruqaqa",
+        "options": [
+          "padruqaqa",
+          "marukuz",
+          "kemesa"
+        ]
+      },
+      {
+        "id": "l3_cloze_07",
+        "type": "speed_cloze",
+        "paiwan": "isan cinunan",
+        "chinese": "獵人",
+        "audio": "res://assets/audio/l3_15.mp3",
+        "cloze_sentence": "isan _____ (獵人)",
+        "correct_answer": "cinunan",
+        "options": [
+          "cinunan",
+          "ciqan",
+          "temulu"
+        ]
+      },
+      {
+        "id": "l3_cloze_08",
+        "type": "speed_cloze",
+        "paiwan": "isan i ciqan",
+        "chinese": "漁夫",
+        "audio": "res://assets/audio/l3_16.mp3",
+        "cloze_sentence": "isan i _____ (漁夫)",
+        "correct_answer": "ciqan",
+        "options": [
+          "ciqan",
+          "cinunan",
+          "emunting"
+        ]
+      },
+      {
+        "id": "l3_cloze_09",
+        "type": "speed_cloze",
+        "paiwan": "isan temulu",
+        "chinese": "教師",
+        "audio": "res://assets/audio/l3_17.mp3",
+        "cloze_sentence": "isan _____ (教師)",
+        "correct_answer": "temulu",
+        "options": [
+          "temulu",
+          "emunting",
+          "kemesa"
+        ]
+      },
+      {
+        "id": "l3_cloze_10",
+        "type": "speed_cloze",
+        "paiwan": "isan emunting",
+        "chinese": "駕駛",
+        "audio": "res://assets/audio/l3_18.mp3",
+        "cloze_sentence": "isan _____ (駕駛)",
+        "correct_answer": "emunting",
+        "options": [
+          "emunting",
+          "cinunan",
+          "pucemel"
+        ]
+      },
+      {
+        "id": "l3_cloze_11",
+        "type": "speed_cloze",
+        "paiwan": "kisan kemesa",
+        "chinese": "廚師",
+        "audio": "res://assets/audio/l3_19.mp3",
+        "cloze_sentence": "kisan _____ (廚師)",
+        "correct_answer": "kemesa",
+        "options": [
+          "kemesa",
+          "pucemel",
+          "temulu"
+        ]
+      },
+      {
+        "id": "l3_cloze_12",
+        "type": "speed_cloze",
+        "paiwan": "kisan pucemel",
+        "chinese": "醫生",
+        "audio": "res://assets/audio/l3_20.mp3",
+        "cloze_sentence": "kisan _____ (醫生)",
+        "correct_answer": "pucemel",
+        "options": [
+          "pucemel",
+          "kemesa",
+          "emunting"
+        ]
+      }
+    ]
+  }
+}
