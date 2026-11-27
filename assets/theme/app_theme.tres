@@ -1,7 +1,12 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://b00theme001"]
+[gd_resource type="Theme" format=3]
 
-[ext_resource type="FontFile" uid="uid://b14q0kau83noh" path="res://assets/fonts/NotoSansTC.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansTC.ttf" id="1_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoEmoji.ttf" id="2_lk3cq"]
+
+[sub_resource type="FontVariation" id="FontVariation_tfuhv"]
+fallbacks = Array[Font]([ExtResource("2_lk3cq")])
+base_font = ExtResource("1_font")
 
 [resource]
-default_font = ExtResource("1_font")
+default_font = SubResource("FontVariation_tfuhv")
 default_font_size = 20

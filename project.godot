@@ -30,7 +30,6 @@ window/stretch/aspect="expand"
 [gui]
 
 theme/custom="res://assets/theme/app_theme.tres"
-theme/custom_font="res://assets/fonts/NotoSansTC.ttf"
 
 [physics]
 
