@@ -1,6 +1,8 @@
 # System & Editor
 .DS_Store
-.agent/
+.agent/*
+!.agent/rules/
+!.agent/skills/
 .godot/
 /android/
 
