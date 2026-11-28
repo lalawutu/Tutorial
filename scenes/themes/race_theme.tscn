@@ -8,7 +8,7 @@
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_speed"]
 particle_flag_disable_z = true
 emission_shape = 3
-emission_box_extents = Vector3(10, 300, 1)
+emission_box_extents = Vector3(10, 320, 1)
 direction = Vector3(-1, 0, 0)
 spread = 0.0
 initial_velocity_min = 600.0
@@ -55,16 +55,16 @@ script = ExtResource("2_racebg")
 layer_type = "track"
 
 [node name="RunnerKapi" parent="." instance=ExtResource("3_runner")]
-position = Vector2(200, 465)
+position = Vector2(200, 535)
 
 [node name="RunnerPlayer" parent="." instance=ExtResource("3_runner")]
-position = Vector2(220, 520)
+position = Vector2(220, 595)
 
 [node name="RunnerKuliu" parent="." instance=ExtResource("3_runner")]
-position = Vector2(190, 575)
+position = Vector2(190, 655)
 
 [node name="SpeedLinesParticles" type="GPUParticles2D" parent="."]
-position = Vector2(1180, 324)
+position = Vector2(1280, 360)
 emitting = false
 amount = 32
 process_material = SubResource("ParticleProcessMaterial_speed")

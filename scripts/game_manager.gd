@@ -160,6 +160,14 @@ func replay_audio() -> void:
 	if current_question.has("audio"):
 		AudioManager.play_voice(current_question["audio"])
 
+## 放棄當前遊戲並返回首頁
+func quit_to_menu() -> void:
+	is_game_active = false
+	is_question_waiting_input = false
+	if ai_manager and ai_manager.has_method("stop_current_question"):
+		ai_manager.stop_current_question()
+	AudioManager.stop_all()
+
 ## 提交答案判定
 func submit_answer(selected_option: String) -> void:
 	if not is_game_active or not is_question_waiting_input:

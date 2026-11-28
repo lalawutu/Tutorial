@@ -23,6 +23,26 @@ func _ready() -> void:
 	
 	replay_btn.pressed.connect(_on_replay_pressed)
 	
+	# 重播按鈕精緻樣式
+	var replay_style = StyleBoxFlat.new()
+	replay_style.bg_color = Color(0.18, 0.24, 0.35, 0.9)
+	replay_style.set_corner_radius_all(8)
+	replay_style.content_margin_left = 12
+	replay_style.content_margin_right = 12
+	replay_style.content_margin_top = 4
+	replay_style.content_margin_bottom = 4
+	replay_style.border_width_left = 1
+	replay_style.border_width_top = 1
+	replay_style.border_width_right = 1
+	replay_style.border_width_bottom = 1
+	replay_style.border_color = Color(0.5, 0.65, 0.85, 0.5)
+	replay_btn.add_theme_stylebox_override("normal", replay_style)
+	
+	var replay_hover = replay_style.duplicate()
+	replay_hover.bg_color = Color(0.25, 0.34, 0.48, 0.98)
+	replay_hover.border_color = Color(1.0, 0.85, 0.35, 0.8)
+	replay_btn.add_theme_stylebox_override("hover", replay_hover)
+	
 	# 初始化清空預設文字
 	prompt_label.text = ""
 	hint_label.text = ""
@@ -94,28 +114,38 @@ func _setup_options(raw_options: Array) -> void:
 	for i in range(shuffled.size()):
 		var opt_text = shuffled[i]
 		var btn = Button.new()
-		btn.custom_minimum_size = Vector2(460, 44)
+		btn.custom_minimum_size = Vector2(460, 46)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.text = "[%d] %s" % [i + 1, opt_text]
 		btn.set_meta("option_text", opt_text)
 		
-		# 按鈕精緻圓角樣式
+		# 按鈕精緻樣式（具備層次、邊框與微陰影）
 		var style_normal = StyleBoxFlat.new()
-		style_normal.bg_color = Color(0.16, 0.2, 0.28, 0.95)
+		style_normal.bg_color = Color(0.15, 0.2, 0.3, 0.95)
 		style_normal.set_corner_radius_all(10)
-		style_normal.content_margin_left = 16
-		style_normal.content_margin_right = 16
+		style_normal.content_margin_left = 18
+		style_normal.content_margin_right = 18
 		style_normal.border_width_left = 2
 		style_normal.border_width_top = 2
 		style_normal.border_width_right = 2
 		style_normal.border_width_bottom = 2
-		style_normal.border_color = Color(0.35, 0.45, 0.6, 0.5)
+		style_normal.border_color = Color(0.4, 0.55, 0.78, 0.6)
+		style_normal.shadow_color = Color(0, 0, 0, 0.35)
+		style_normal.shadow_size = 4
 		btn.add_theme_stylebox_override("normal", style_normal)
 		
 		var style_hover = style_normal.duplicate()
-		style_hover.bg_color = Color(0.24, 0.32, 0.46, 0.98)
-		style_hover.border_color = Color(0.9, 0.8, 0.4, 0.9)
+		style_hover.bg_color = Color(0.24, 0.34, 0.5, 0.98)
+		style_hover.border_color = Color(1.0, 0.86, 0.35, 0.95)
+		style_hover.shadow_color = Color(1.0, 0.86, 0.35, 0.25)
+		style_hover.shadow_size = 6
 		btn.add_theme_stylebox_override("hover", style_hover)
+		
+		var style_pressed = style_normal.duplicate()
+		style_pressed.bg_color = Color(0.12, 0.16, 0.24, 1.0)
+		btn.add_theme_stylebox_override("pressed", style_pressed)
+		
+		btn.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 		
 		btn.pressed.connect(_on_option_button_pressed.bind(btn))
 		options_container.add_child(btn)
@@ -143,13 +173,15 @@ func _on_question_answered_correct(_earned: int, _combo: int, _first_try: bool) 
 	if last_clicked_button:
 		# 答對按鈕變綠並彈跳放大
 		var style = StyleBoxFlat.new()
-		style.bg_color = Color(0.18, 0.65, 0.32, 0.95)
+		style.bg_color = Color(0.18, 0.68, 0.35, 0.98)
 		style.set_corner_radius_all(10)
 		style.border_width_left = 3
 		style.border_width_top = 3
 		style.border_width_right = 3
 		style.border_width_bottom = 3
-		style.border_color = Color(0.7, 1.0, 0.5, 1.0)
+		style.border_color = Color(0.75, 1.0, 0.55, 1.0)
+		style.shadow_color = Color(0.18, 0.68, 0.35, 0.5)
+		style.shadow_size = 10
 		last_clicked_button.add_theme_stylebox_override("normal", style)
 		
 		last_clicked_button.pivot_offset = last_clicked_button.size * 0.5
@@ -170,9 +202,13 @@ func _on_first_try_failed() -> void:
 		
 		# 柔和暖色提示該選項不正確，並反灰避免重複點選
 		var style = StyleBoxFlat.new()
-		style.bg_color = Color(0.28, 0.22, 0.2, 0.8)
+		style.bg_color = Color(0.32, 0.24, 0.22, 0.85)
 		style.set_corner_radius_all(10)
-		style.border_color = Color(0.7, 0.5, 0.3, 0.6)
+		style.border_width_left = 2
+		style.border_width_top = 2
+		style.border_width_right = 2
+		style.border_width_bottom = 2
+		style.border_color = Color(0.7, 0.5, 0.35, 0.6)
 		last_clicked_button.add_theme_stylebox_override("normal", style)
 		last_clicked_button.disabled = true
 
@@ -182,13 +218,15 @@ func _on_second_try_failed(correct_answer: String) -> void:
 	for btn in option_buttons:
 		if btn.get_meta("option_text", "") == correct_answer:
 			var style = StyleBoxFlat.new()
-			style.bg_color = Color(0.2, 0.5, 0.7, 0.95)
+			style.bg_color = Color(0.2, 0.52, 0.8, 0.98)
 			style.set_corner_radius_all(10)
 			style.border_width_left = 3
 			style.border_width_top = 3
 			style.border_width_right = 3
 			style.border_width_bottom = 3
-			style.border_color = Color(0.6, 0.9, 1.0, 1.0)
+			style.border_color = Color(0.65, 0.92, 1.0, 1.0)
+			style.shadow_color = Color(0.2, 0.52, 0.8, 0.5)
+			style.shadow_size = 8
 			btn.add_theme_stylebox_override("normal", style)
 			
 			btn.pivot_offset = btn.size * 0.5

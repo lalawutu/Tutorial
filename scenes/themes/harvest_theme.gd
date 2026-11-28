@@ -68,10 +68,11 @@ func update_scores(player_score: int, kapi_score: int, kuliu_score: int) -> void
 
 func _play_slash_animation() -> void:
 	slash_line.clear_points()
+	var center_x = harvester_player.position.x
 	for i in range(16):
 		var t = float(i) / 15.0
-		var x = lerpf(980.0, 720.0, t)
-		var y = 430.0 + sin(t * PI) * -90.0
+		var x = lerpf(center_x + 180.0, center_x - 180.0, t)
+		var y = 470.0 + sin(t * PI) * -80.0
 		slash_line.add_point(Vector2(x, y))
 		
 	slash_line.modulate = Color(1.3, 1.2, 0.6, 1.0)
@@ -90,9 +91,10 @@ func _spawn_flying_rice_to(target_char: Node2D) -> void:
 	)
 	rice_art.queue_redraw()
 	
-	var p0 = Vector2(randf_range(800.0, 950.0), randf_range(440.0, 480.0))
-	var p2 = target_char.global_position + Vector2(0, 10)
-	var p1 = Vector2((p0.x + p2.x) * 0.5, 240.0) # 拋物線頂點
+	var target_pos = target_char.global_position
+	var p0 = Vector2(target_pos.x + randf_range(-60.0, 60.0), randf_range(520.0, 560.0))
+	var p2 = target_pos + Vector2(0, 10)
+	var p1 = Vector2((p0.x + p2.x) * 0.5, 340.0) # 拋物線頂點
 	
 	rice.global_position = p0
 	

@@ -1,8 +1,9 @@
 extends Control
 
 ## HUD
-## 頂部計時條、動態 Combo 連擊計數器（隨連擊提高華麗特效）、分數與進度顯示
+## 頂部計時條、動態 Combo 連擊計數器（隨連擊提高華麗特效）、分數、進度顯示與退出確認視窗
 
+@onready var btn_exit: Button = $TopBar/BtnExit
 @onready var timer_bar: ProgressBar = $TopBar/TimerBar
 @onready var progress_label: Label = $TopBar/ProgressLabel
 @onready var score_label: Label = $TopBar/ScoreLabel
@@ -10,6 +11,10 @@ extends Control
 @onready var combo_label: Label = $TopBar/ComboContainer/ComboLabel
 @onready var combo_badge: Label = $TopBar/ComboContainer/ComboBadge
 @onready var lesson_tag: Label = $TopBar/LessonTag
+
+@onready var exit_modal: Control = $ExitConfirmModal
+@onready var btn_modal_cancel: Button = $ExitConfirmModal/Card/VBox/HBox/BtnCancel
+@onready var btn_modal_confirm: Button = $ExitConfirmModal/Card/VBox/HBox/BtnConfirm
 
 var display_score: int = 0
 var target_score: int = 0
@@ -20,17 +25,44 @@ func _ready() -> void:
 	GameManager.combo_updated.connect(_on_combo_updated)
 	GameManager.timer_updated.connect(_on_timer_updated)
 	
+	btn_exit.pressed.connect(_on_exit_pressed)
+	btn_modal_cancel.pressed.connect(_on_exit_modal_cancel)
+	btn_modal_confirm.pressed.connect(_on_exit_modal_confirm)
+	
+	exit_modal.visible = false
 	combo_container.modulate.a = 0.0
 	combo_container.scale = Vector2.ONE
 	
 	var lesson_name = "第2課〈賽跑〉" if GameManager.current_lesson_id == "lesson_2" else "第3課〈豐收〉"
 	lesson_tag.text = lesson_name
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		if event.keycode == KEY_ESCAPE:
+			if exit_modal.visible:
+				_on_exit_modal_cancel()
+			else:
+				_on_exit_pressed()
+
 func _process(delta: float) -> void:
 	if display_score < target_score:
 		var step = maxi(1, int((target_score - display_score) * delta * 12.0))
 		display_score = mini(target_score, display_score + step)
 		score_label.text = "分數: %d" % display_score
+
+func _on_exit_pressed() -> void:
+	AudioManager.play_click()
+	exit_modal.visible = true
+
+func _on_exit_modal_cancel() -> void:
+	AudioManager.play_click()
+	exit_modal.visible = false
+
+func _on_exit_modal_confirm() -> void:
+	AudioManager.play_click()
+	exit_modal.visible = false
+	GameManager.quit_to_menu()
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func _on_question_started(_q_data: Dictionary, current_idx: int, total_count: int) -> void:
 	progress_label.text = "題目 %d / %d" % [current_idx, total_count]

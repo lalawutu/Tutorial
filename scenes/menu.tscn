@@ -1,21 +1,40 @@
-[gd_scene load_steps=5 format=3 uid="uid://e3menuscene01"]
+[gd_scene load_steps=6 format=3 uid="uid://e3menuscene01"]
 
 [ext_resource type="Script" path="res://scenes/menu.gd" id="1_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
-bg_color = Color(0.08, 0.1, 0.14, 1)
+bg_color = Color(0.07, 0.09, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_frame"]
+bg_color = Color(0.11, 0.14, 0.21, 0.82)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.4, 0.58, 0.35)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_overlay"]
 bg_color = Color(0, 0, 0, 0.75)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_card"]
-bg_color = Color(0.12, 0.14, 0.2, 0.98)
+bg_color = Color(0.12, 0.15, 0.23, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.55, 0.78, 0.7)
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 12
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 16
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -35,40 +54,58 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="CardFrame" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -380.0
-offset_top = -280.0
-offset_right = 380.0
-offset_bottom = 280.0
+offset_left = -410.0
+offset_top = -320.0
+offset_right = 410.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_frame")
+
+[node name="VBox" type="VBoxContainer" parent="CardFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 22.0
+offset_right = -30.0
+offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="VBox"]
+[node name="Title" type="Label" parent="CardFrame/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
-theme_override_font_sizes/font_size = 34
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_colors/font_outline_color = Color(0.2, 0.1, 0.02, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
 text = "南排灣語極速街機"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="VBox"]
+[node name="Subtitle" type="Label" parent="CardFrame/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.85, 0.95, 0.8)
+theme_override_colors/font_color = Color(0.78, 0.88, 1, 0.85)
 theme_override_font_sizes/font_size = 15
 text = "Pinayuanan Speed Arcade • 聽音快選與極速填空"
 horizontal_alignment = 1
 
-[node name="TopModeSelect" type="HBoxContainer" parent="VBox"]
+[node name="TopModeSelect" type="HBoxContainer" parent="CardFrame/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="BtnSingle" type="Button" parent="VBox/TopModeSelect"]
+[node name="BtnSingle" type="Button" parent="CardFrame/VBox/TopModeSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 48)
@@ -76,7 +113,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 18
 text = "👤 一個人玩"
 
-[node name="BtnMulti" type="Button" parent="VBox/TopModeSelect"]
+[node name="BtnMulti" type="Button" parent="CardFrame/VBox/TopModeSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 48)
@@ -84,24 +121,24 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 18
 text = "👥 多人模式"
 
-[node name="HSeparator1" type="HSeparator" parent="VBox"]
+[node name="HSeparator1" type="HSeparator" parent="CardFrame/VBox"]
 layout_mode = 2
 
-[node name="SingleContainer" type="VBoxContainer" parent="VBox"]
+[node name="SingleContainer" type="VBoxContainer" parent="CardFrame/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="DiffLabel" type="Label" parent="VBox/SingleContainer"]
+[node name="DiffLabel" type="Label" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 0.95)
 theme_override_font_sizes/font_size = 14
 text = "挑戰難度 (對手電腦實力)"
 
-[node name="DifficultySelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+[node name="DifficultySelect" type="HBoxContainer" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnEasy" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+[node name="BtnEasy" type="Button" parent="CardFrame/VBox/SingleContainer/DifficultySelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 40)
@@ -109,7 +146,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "🌱 簡單"
 
-[node name="BtnMedium" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+[node name="BtnMedium" type="Button" parent="CardFrame/VBox/SingleContainer/DifficultySelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 40)
@@ -117,7 +154,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "🔥 中等"
 
-[node name="BtnHard" type="Button" parent="VBox/SingleContainer/DifficultySelect"]
+[node name="BtnHard" type="Button" parent="CardFrame/VBox/SingleContainer/DifficultySelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 40)
@@ -125,17 +162,17 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "⚡ 困難"
 
-[node name="LessonLabel" type="Label" parent="VBox/SingleContainer"]
+[node name="LessonLabel" type="Label" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 0.95)
 theme_override_font_sizes/font_size = 14
 text = "選擇學習課次"
 
-[node name="LessonSelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+[node name="LessonSelect" type="HBoxContainer" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="BtnLesson2" type="Button" parent="VBox/SingleContainer/LessonSelect"]
+[node name="BtnLesson2" type="Button" parent="CardFrame/VBox/SingleContainer/LessonSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 46)
@@ -143,7 +180,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 16
 text = "🏁 第 2 課〈賽跑〉"
 
-[node name="BtnLesson3" type="Button" parent="VBox/SingleContainer/LessonSelect"]
+[node name="BtnLesson3" type="Button" parent="CardFrame/VBox/SingleContainer/LessonSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 46)
@@ -151,17 +188,17 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 16
 text = "🌾 第 3 課〈豐收〉"
 
-[node name="TypeLabel" type="Label" parent="VBox/SingleContainer"]
+[node name="TypeLabel" type="Label" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.95, 1, 0.9)
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 0.95)
 theme_override_font_sizes/font_size = 14
 text = "選擇挑戰題型"
 
-[node name="TypeSelect" type="HBoxContainer" parent="VBox/SingleContainer"]
+[node name="TypeSelect" type="HBoxContainer" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="BtnListen" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+[node name="BtnListen" type="Button" parent="CardFrame/VBox/SingleContainer/TypeSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 42)
@@ -169,7 +206,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "🎧 聽音快選"
 
-[node name="BtnCloze" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+[node name="BtnCloze" type="Button" parent="CardFrame/VBox/SingleContainer/TypeSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 42)
@@ -177,7 +214,7 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "⚡ 極速填空"
 
-[node name="BtnAll" type="Button" parent="VBox/SingleContainer/TypeSelect"]
+[node name="BtnAll" type="Button" parent="CardFrame/VBox/SingleContainer/TypeSelect"]
 layout_mode = 2
 size_flags_horizontal = 3
 custom_minimum_size = Vector2(0, 42)
@@ -185,38 +222,37 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 15
 text = "🔥 混合全挑戰"
 
-[node name="Spacer" type="Control" parent="VBox/SingleContainer"]
+[node name="Spacer" type="Control" parent="CardFrame/VBox/SingleContainer"]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 
-[node name="StartButton" type="Button" parent="VBox/SingleContainer"]
+[node name="StartButton" type="Button" parent="CardFrame/VBox/SingleContainer"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 52)
 focus_mode = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "🚀 開始遊戲 (START)"
 
-[node name="MultiContainer" type="VBoxContainer" parent="VBox"]
+[node name="MultiContainer" type="VBoxContainer" parent="CardFrame/VBox"]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="MultiDesc" type="Label" parent="VBox/MultiContainer"]
+[node name="MultiDesc" type="Label" parent="CardFrame/VBox/MultiContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.9, 0.95, 0.85)
 theme_override_font_sizes/font_size = 16
 text = "多人競賽大廳：支援區網連線多人即時搶答對戰"
 horizontal_alignment = 1
 
-[node name="BtnAdminLobby" type="Button" parent="VBox/MultiContainer"]
+[node name="BtnAdminLobby" type="Button" parent="CardFrame/VBox/MultiContainer"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 60)
 focus_mode = 0
 theme_override_font_sizes/font_size = 18
 text = "🔑 管理者開啟大廳 (需密碼)"
 
-[node name="BtnPlayerJoin" type="Button" parent="VBox/MultiContainer"]
+[node name="BtnPlayerJoin" type="Button" parent="CardFrame/VBox/MultiContainer"]
 layout_mode = 2
 custom_minimum_size = Vector2(0, 60)
 focus_mode = 0

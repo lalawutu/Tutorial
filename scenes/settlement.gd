@@ -22,7 +22,32 @@ func _ready() -> void:
 	btn_again.pressed.connect(_on_again_pressed)
 	btn_menu.pressed.connect(_on_menu_pressed)
 	
+	_style_button(btn_again, Color(0.22, 0.62, 0.38), Color(0.6, 0.95, 0.7))
+	_style_button(btn_menu, Color(0.25, 0.45, 0.75), Color(0.65, 0.85, 1.0))
+	
 	_display_summary()
+
+func _style_button(btn: Button, bg_col: Color, border_col: Color) -> void:
+	var style_normal = StyleBoxFlat.new()
+	style_normal.bg_color = bg_col
+	style_normal.border_width_left = 2
+	style_normal.border_width_top = 2
+	style_normal.border_width_right = 2
+	style_normal.border_width_bottom = 2
+	style_normal.border_color = border_col
+	style_normal.set_corner_radius_all(10)
+	style_normal.shadow_color = Color(bg_col.r, bg_col.g, bg_col.b, 0.4)
+	style_normal.shadow_size = 6
+	btn.add_theme_stylebox_override("normal", style_normal)
+	
+	var style_hover = style_normal.duplicate()
+	style_hover.bg_color = bg_col.lightened(0.12)
+	style_hover.shadow_size = 8
+	btn.add_theme_stylebox_override("hover", style_hover)
+	
+	var style_pressed = style_normal.duplicate()
+	style_pressed.bg_color = bg_col.darkened(0.15)
+	btn.add_theme_stylebox_override("pressed", style_pressed)
 
 func _display_summary() -> void:
 	var s = GameManager.last_summary

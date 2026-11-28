@@ -3,13 +3,18 @@
 [ext_resource type="Script" path="res://scenes/ui/question_card.gd" id="1_qcard"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-bg_color = Color(0.08, 0.1, 0.14, 0.92)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0, 0, 0, 0.35)
-shadow_size = 8
+bg_color = Color(0.1, 0.13, 0.2, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.48, 0.72, 0.55)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 14
 
 [node name="QuestionCard" type="Control"]
 layout_mode = 3
@@ -53,7 +58,7 @@ layout_mode = 2
 
 [node name="TypeBadge" type="Label" parent="CardPanel/VBox/Header"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.82, 0.35, 1)
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
 theme_override_font_sizes/font_size = 16
 text = "【聽音快選】"
 
@@ -70,13 +75,13 @@ text = "🔊 重播發音 (Space)"
 [node name="PromptLabel" type="Label" parent="CardPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 23
 text = ""
 horizontal_alignment = 1
 
 [node name="HintLabel" type="Label" parent="CardPanel/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.8, 0.9, 0.85)
+theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 0.9)
 theme_override_font_sizes/font_size = 14
 text = ""
 horizontal_alignment = 1

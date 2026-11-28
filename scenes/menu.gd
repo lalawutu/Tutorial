@@ -2,29 +2,30 @@ extends Control
 
 ## Menu
 ## 首頁選單：支援「一個人玩」（含簡單/中等/困難難度）與「多人模式」（管理者開啟大廳/玩家加入大廳）
+## 具備街機動態視覺、柔和光影陰影、清楚字體層次與即時按鈕回饋
 
-@onready var btn_mode_single: Button = $VBox/TopModeSelect/BtnSingle
-@onready var btn_mode_multi: Button = $VBox/TopModeSelect/BtnMulti
+@onready var btn_mode_single: Button = $CardFrame/VBox/TopModeSelect/BtnSingle
+@onready var btn_mode_multi: Button = $CardFrame/VBox/TopModeSelect/BtnMulti
 
-@onready var single_container: VBoxContainer = $VBox/SingleContainer
-@onready var multi_container: VBoxContainer = $VBox/MultiContainer
+@onready var single_container: VBoxContainer = $CardFrame/VBox/SingleContainer
+@onready var multi_container: VBoxContainer = $CardFrame/VBox/MultiContainer
 
 # 單人難度
-@onready var btn_diff_easy: Button = $VBox/SingleContainer/DifficultySelect/BtnEasy
-@onready var btn_diff_medium: Button = $VBox/SingleContainer/DifficultySelect/BtnMedium
-@onready var btn_diff_hard: Button = $VBox/SingleContainer/DifficultySelect/BtnHard
+@onready var btn_diff_easy: Button = $CardFrame/VBox/SingleContainer/DifficultySelect/BtnEasy
+@onready var btn_diff_medium: Button = $CardFrame/VBox/SingleContainer/DifficultySelect/BtnMedium
+@onready var btn_diff_hard: Button = $CardFrame/VBox/SingleContainer/DifficultySelect/BtnHard
 
 # 課次與題型
-@onready var btn_lesson2: Button = $VBox/SingleContainer/LessonSelect/BtnLesson2
-@onready var btn_lesson3: Button = $VBox/SingleContainer/LessonSelect/BtnLesson3
-@onready var btn_type_listen: Button = $VBox/SingleContainer/TypeSelect/BtnListen
-@onready var btn_type_cloze: Button = $VBox/SingleContainer/TypeSelect/BtnCloze
-@onready var btn_type_all: Button = $VBox/SingleContainer/TypeSelect/BtnAll
-@onready var btn_start_single: Button = $VBox/SingleContainer/StartButton
+@onready var btn_lesson2: Button = $CardFrame/VBox/SingleContainer/LessonSelect/BtnLesson2
+@onready var btn_lesson3: Button = $CardFrame/VBox/SingleContainer/LessonSelect/BtnLesson3
+@onready var btn_type_listen: Button = $CardFrame/VBox/SingleContainer/TypeSelect/BtnListen
+@onready var btn_type_cloze: Button = $CardFrame/VBox/SingleContainer/TypeSelect/BtnCloze
+@onready var btn_type_all: Button = $CardFrame/VBox/SingleContainer/TypeSelect/BtnAll
+@onready var btn_start_single: Button = $CardFrame/VBox/SingleContainer/StartButton
 
 # 多人入口
-@onready var btn_admin_lobby: Button = $VBox/MultiContainer/BtnAdminLobby
-@onready var btn_player_join: Button = $VBox/MultiContainer/BtnPlayerJoin
+@onready var btn_admin_lobby: Button = $CardFrame/VBox/MultiContainer/BtnAdminLobby
+@onready var btn_player_join: Button = $CardFrame/VBox/MultiContainer/BtnPlayerJoin
 
 # 密碼彈窗
 @onready var password_modal: Control = $PasswordModal
@@ -63,6 +64,7 @@ func _ready() -> void:
 	password_input.text_submitted.connect(func(_t): _on_password_confirm_pressed())
 	
 	password_modal.visible = false
+	_setup_start_button()
 	_update_ui()
 
 func _on_tab_changed(tab: String) -> void:
@@ -85,52 +87,99 @@ func _on_type_selected(qtype: String) -> void:
 	selected_type = qtype
 	_update_ui()
 
+func _setup_start_button() -> void:
+	var style_normal = StyleBoxFlat.new()
+	style_normal.bg_color = Color(0.95, 0.55, 0.16, 0.95)
+	style_normal.border_width_left = 2
+	style_normal.border_width_top = 2
+	style_normal.border_width_right = 2
+	style_normal.border_width_bottom = 2
+	style_normal.border_color = Color(1.0, 0.92, 0.65, 1.0)
+	style_normal.set_corner_radius_all(12)
+	style_normal.shadow_color = Color(0.95, 0.55, 0.16, 0.4)
+	style_normal.shadow_size = 10
+	style_normal.content_margin_top = 10
+	style_normal.content_margin_bottom = 10
+	btn_start_single.add_theme_stylebox_override("normal", style_normal)
+	
+	var style_hover = style_normal.duplicate()
+	style_hover.bg_color = Color(1.0, 0.65, 0.22, 1.0)
+	style_hover.shadow_size = 14
+	style_hover.shadow_color = Color(1.0, 0.7, 0.2, 0.55)
+	btn_start_single.add_theme_stylebox_override("hover", style_hover)
+	
+	var style_pressed = style_normal.duplicate()
+	style_pressed.bg_color = Color(0.82, 0.44, 0.1, 1.0)
+	btn_start_single.add_theme_stylebox_override("pressed", style_pressed)
+	
+	btn_start_single.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+
 func _update_ui() -> void:
 	var is_single = (current_main_tab == "single")
 	single_container.visible = is_single
 	multi_container.visible = not is_single
 	
-	_highlight_button(btn_mode_single, is_single, Color(0.2, 0.6, 0.9))
+	_highlight_button(btn_mode_single, is_single, Color(0.2, 0.58, 0.88))
 	_highlight_button(btn_mode_multi, not is_single, Color(0.85, 0.45, 0.2))
 	
 	if is_single:
-		_highlight_button(btn_diff_easy, selected_difficulty == "easy", Color(0.3, 0.75, 0.45))
-		_highlight_button(btn_diff_medium, selected_difficulty == "medium", Color(0.95, 0.65, 0.2))
-		_highlight_button(btn_diff_hard, selected_difficulty == "hard", Color(0.9, 0.25, 0.25))
+		_highlight_button(btn_diff_easy, selected_difficulty == "easy", Color(0.26, 0.72, 0.42))
+		_highlight_button(btn_diff_medium, selected_difficulty == "medium", Color(0.95, 0.62, 0.18))
+		_highlight_button(btn_diff_hard, selected_difficulty == "hard", Color(0.88, 0.26, 0.26))
 		
-		_highlight_button(btn_lesson2, selected_lesson == "lesson_2", Color(0.9, 0.35, 0.25))
-		_highlight_button(btn_lesson3, selected_lesson == "lesson_3", Color(0.95, 0.75, 0.2))
+		_highlight_button(btn_lesson2, selected_lesson == "lesson_2", Color(0.88, 0.35, 0.25))
+		_highlight_button(btn_lesson3, selected_lesson == "lesson_3", Color(0.92, 0.72, 0.18))
 		
-		_highlight_button(btn_type_listen, selected_type == "listen_and_select", Color(0.2, 0.6, 0.85))
-		_highlight_button(btn_type_cloze, selected_type == "speed_cloze", Color(0.3, 0.75, 0.45))
-		_highlight_button(btn_type_all, selected_type == "all", Color(0.75, 0.35, 0.85))
+		_highlight_button(btn_type_listen, selected_type == "listen_and_select", Color(0.22, 0.58, 0.85))
+		_highlight_button(btn_type_cloze, selected_type == "speed_cloze", Color(0.28, 0.7, 0.42))
+		_highlight_button(btn_type_all, selected_type == "all", Color(0.72, 0.36, 0.82))
 
 func _highlight_button(btn: Button, is_selected: bool, active_color: Color) -> void:
-	var style = StyleBoxFlat.new()
-	style.set_corner_radius_all(10)
-	style.content_margin_left = 16
-	style.content_margin_right = 16
-	style.content_margin_top = 8
-	style.content_margin_bottom = 8
+	var style_normal = StyleBoxFlat.new()
+	style_normal.set_corner_radius_all(10)
+	style_normal.content_margin_left = 16
+	style_normal.content_margin_right = 16
+	style_normal.content_margin_top = 8
+	style_normal.content_margin_bottom = 8
 	
 	if is_selected:
-		style.bg_color = active_color
-		style.border_width_left = 2
-		style.border_width_top = 2
-		style.border_width_right = 2
-		style.border_width_bottom = 2
-		style.border_color = Color(1, 1, 1, 0.95)
+		style_normal.bg_color = active_color
+		style_normal.border_width_left = 2
+		style_normal.border_width_top = 2
+		style_normal.border_width_right = 2
+		style_normal.border_width_bottom = 2
+		style_normal.border_color = Color(1, 1, 1, 0.95)
+		style_normal.shadow_color = Color(active_color.r, active_color.g, active_color.b, 0.45)
+		style_normal.shadow_size = 8
 		btn.scale = Vector2(1.02, 1.02)
+		btn.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	else:
-		style.bg_color = Color(0.14, 0.16, 0.22, 0.8)
-		style.border_width_left = 1
-		style.border_width_top = 1
-		style.border_width_right = 1
-		style.border_width_bottom = 1
-		style.border_color = Color(0.3, 0.35, 0.45, 0.4)
+		style_normal.bg_color = Color(0.14, 0.18, 0.26, 0.88)
+		style_normal.border_width_left = 1
+		style_normal.border_width_top = 1
+		style_normal.border_width_right = 1
+		style_normal.border_width_bottom = 1
+		style_normal.border_color = Color(0.35, 0.45, 0.6, 0.4)
+		style_normal.shadow_color = Color(0, 0, 0, 0.25)
+		style_normal.shadow_size = 3
 		btn.scale = Vector2.ONE
+		btn.add_theme_color_override("font_color", Color(0.85, 0.9, 0.95, 0.9))
 		
-	btn.add_theme_stylebox_override("normal", style)
+	var style_hover = style_normal.duplicate()
+	if is_selected:
+		style_hover.bg_color = active_color.lightened(0.12)
+		style_hover.shadow_size = 10
+	else:
+		style_hover.bg_color = Color(0.22, 0.28, 0.4, 0.95)
+		style_hover.border_color = Color(0.95, 0.82, 0.35, 0.85)
+		style_hover.shadow_size = 5
+		
+	var style_pressed = style_normal.duplicate()
+	style_pressed.bg_color = style_normal.bg_color.darkened(0.15)
+	
+	btn.add_theme_stylebox_override("normal", style_normal)
+	btn.add_theme_stylebox_override("hover", style_hover)
+	btn.add_theme_stylebox_override("pressed", style_pressed)
 
 func _on_start_single_pressed() -> void:
 	AudioManager.play_correct()

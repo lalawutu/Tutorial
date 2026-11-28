@@ -30,6 +30,13 @@ func _ready() -> void:
 	
 	_build_procedural_sounds()
 
+## 停止所有音訊播放
+func stop_all() -> void:
+	if voice_player and voice_player.playing:
+		voice_player.stop()
+	if sfx_player and sfx_player.playing:
+		sfx_player.stop()
+
 ## 播放題目族語音檔
 func play_voice(res_path: String) -> void:
 	if res_path.is_empty():
