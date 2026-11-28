@@ -41,6 +41,7 @@ jobs:
       - name: 🎮 自動匯出遊戲為 Web 網頁版 (HTML5/Wasm)
         run: |
           mkdir -p build/web
+          godot --headless --editor --quit || true
           godot --headless --export-release "Web" build/web/index.html
           echo "匯出完成！檔案清單："
           ls -lh build/web
